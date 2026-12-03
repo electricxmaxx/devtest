@@ -1837,6 +1837,7 @@ function fetchItems() {
     <div id="itemCount" style="font-size:13px;color:#94a3b8;white-space:nowrap;">
       Showing <span id="shownCount">5</span> / <span id="totalCount">5</span> items
     </div>
+    <div id="onlineCount" style="font-size:13px;color:#94a3b8;white-space:nowrap;">online: 0</div>
   </div>
 </header>
 
@@ -2272,6 +2273,90 @@ function fetchItems() {
     })
     .catch(function (err) { console.warn('trackUse error:', err); });
   };
+})();
+</script>
+
+<script>
+/* Global online-user counter (Firestore presence heartbeat). */
+(function () {
+  var ONLINE_COLLECTION = 'onlineUsers';
+  var HEARTBEAT_MS = 20000;
+  var ONLINE_WINDOW_MS = 45000;
+  var countEl = document.getElementById('onlineCount');
+  if (!countEl || !window.firebase || !firebase.apps.length) return;
+
+  var db;
+  try {
+    db = firebase.firestore();
+  } catch (err) {
+    console.warn('[online] Firestore unavailable:', err);
+    return;
+  }
+
+  var sessionId;
+  try {
+    sessionId = sessionStorage.getItem('mt_online_session');
+    if (!sessionId) {
+      sessionId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : 's' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+      sessionStorage.setItem('mt_online_session', sessionId);
+    }
+  } catch (err) {
+    sessionId = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+  }
+
+  var presenceRef = db.collection(ONLINE_COLLECTION).doc(sessionId);
+  var heartbeatTimer = null;
+
+  function updatePresence() {
+    presenceRef.set({
+      lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true }).catch(function (err) {
+      console.warn('[online] Presence update failed:', err);
+    });
+  }
+
+  function updateOnlineCount(snapshot) {
+    var cutoff = Date.now() - ONLINE_WINDOW_MS;
+    var count = 0;
+
+    snapshot.forEach(function (doc) {
+      var data = doc.data() || {};
+      var lastSeen = data.lastSeen;
+      var seenAt = lastSeen && typeof lastSeen.toMillis === 'function'
+        ? lastSeen.toMillis()
+        : 0;
+
+      if (seenAt >= cutoff) count++;
+    });
+
+    countEl.textContent = 'online: ' + count.toLocaleString();
+  }
+
+  updatePresence();
+  heartbeatTimer = setInterval(updatePresence, HEARTBEAT_MS);
+
+  db.collection(ONLINE_COLLECTION).onSnapshot(updateOnlineCount, function (err) {
+    console.warn('[online] Could not read online count:', err);
+    countEl.textContent = 'online: —';
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      updatePresence();
+      if (!heartbeatTimer) heartbeatTimer = setInterval(updatePresence, HEARTBEAT_MS);
+    } else {
+      if (heartbeatTimer) clearInterval(heartbeatTimer);
+      heartbeatTimer = null;
+    }
+  });
+
+  window.addEventListener('pagehide', function () {
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    heartbeatTimer = null;
+    presenceRef.delete().catch(function () {});
+  });
 })();
 </script>
 
