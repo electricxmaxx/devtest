@@ -1,4 +1,719 @@
 <!DOCTYPE html><html lang="en"><head>
+
+<script>
+(function () {
+  var CLEAN_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Math Tutoring</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #2457c5;
+  --blue-dark: #19449f;
+  --text: #202938;
+  --muted: #687386;
+  --light: #f5f7fa;
+  --border: #e4e8ef;
+  --navy: #172338;
+  --white: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(18px,4vw,48px);
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -.02em;
+  color: var(--text);
+}
+
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-links span {
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.hero {
+  padding: clamp(64px,10vh,104px) clamp(20px,4vw,48px) 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-inner,
+.section-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--blue);
+  margin-bottom: 20px;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(32px,5vw,52px);
+  font-weight: 680;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  max-width: 650px;
+  margin-bottom: 20px;
+}
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 570px;
+  margin-bottom: 30px;
+  line-height: 1.75;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-meta strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.section {
+  padding: clamp(56px,8vh,84px) clamp(20px,4vw,48px);
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: clamp(24px,3vw,32px);
+  font-weight: 670;
+  letter-spacing: -.035em;
+  margin-bottom: 9px;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 520px;
+  margin-bottom: 34px;
+  line-height: 1.7;
+}
+
+.subjects {
+  background: var(--light);
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
+  gap: 13px;
+}
+
+.subject-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 21px 22px;
+  min-height: 112px;
+}
+
+.subject-card h3 {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  margin-bottom: 7px;
+}
+
+.subject-card p {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 34px;
+}
+
+.step {
+  padding: 2px 0;
+}
+
+.step-num {
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--blue);
+  letter-spacing: .08em;
+  margin-bottom: 12px;
+}
+
+.step h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+
+.step p {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.cta-block {
+  background: #fff;
+  color: var(--text);
+  padding: clamp(42px,6vh,64px) clamp(20px,4vw,48px);
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.cta-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-block h2 {
+  font-size: clamp(24px,3.2vw,32px);
+  font-weight: 670;
+  letter-spacing: -.035em;
+  margin-bottom: 9px;
+}
+
+.cta-block p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+  line-height: 1.65;
+}
+
+.launch-label {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  padding: 11px 25px;
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 7px;
+}
+
+footer {
+  background: #fff;
+  border-top: 1px solid var(--border);
+  padding: 42px clamp(20px,4vw,48px) 26px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.footer-brand .logo {
+  margin-bottom: 11px;
+}
+
+.footer-brand p {
+  max-width: 245px;
+  line-height: 1.7;
+}
+
+.footer-col h4 {
+  font-size: 10px;
+  font-weight: 750;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  margin-bottom: 13px;
+}
+
+.footer-col span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+}
+
+@media(max-width:760px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    padding-top: 62px;
+  }
+}
+
+@media(max-width:480px) {
+  nav {
+    height: 58px;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-links span {
+    font-size: 11px;
+    padding: 7px;
+  }
+
+  .logo {
+    font-size: 13px;
+  }
+
+  .logo-mark {
+    width: 27px;
+    height: 27px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-meta {
+    gap: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">4</div>
+      <span>4 Math Tutoring</span>
+    </div>
+
+    <div class="nav-links">
+      <span>Subjects</span>
+      <span>How it works</span>
+      <span>Start</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Free · No account required</div>
+
+    <h1>Math makes more sense when it is explained clearly.</h1>
+
+    <p class="hero-sub">
+      Work through algebra, geometry, trigonometry, statistics, and more
+      with straightforward explanations and practice. For middle school
+      through early college.
+    </p>
+
+    <div class="hero-meta">
+      <span><strong>6</strong> subject areas</span>
+      <span><strong>Free</strong> to use</span>
+      <span>Middle school → college</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CTA -->
+<section class="cta-block">
+  <div class="cta-inner">
+    <h2>Launch tutoring today</h2>
+    <p>Explore math topics and learn at your own pace.</p>
+
+    <div class="launch-label">Open</div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section class="section subjects">
+  <div class="section-inner">
+    <p class="section-label">Subjects</p>
+
+    <h2 class="section-title">What you can work on</h2>
+
+    <p class="section-sub">
+      Explore subjects and find explanations and practice,
+      starting with the basics.
+    </p>
+
+    <div class="subject-grid">
+
+      <div class="subject-card">
+        <h3>Algebra</h3>
+        <p>
+          Expressions, equations, functions, and the core skills
+          that show up everywhere later.
+        </p>
+      </div>
+
+      <div class="subject-card">
+        <h3>Geometry</h3>
+        <p>
+          Shapes, area, volume, congruence, similarity,
+          and basic proofs.
+        </p>
+      </div>
+
+      <div class="subject-card">
+        <h3>Numbers &amp; skills</h3>
+        <p>
+          Fractions, percentages, ratios, and the calculations
+          used in everyday work.
+        </p>
+      </div>
+
+      <div class="subject-card">
+        <h3>Pre-calculus</h3>
+        <p>
+          Functions, limits, and the background needed
+          before calculus.
+        </p>
+      </div>
+
+      <div class="subject-card">
+        <h3>Statistics</h3>
+        <p>
+          Data, probability, distributions, and interpreting results.
+        </p>
+      </div>
+
+      <div class="subject-card">
+        <h3>Trigonometry</h3>
+        <p>
+          Angles, sine, cosine, the unit circle,
+          and common identities.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-inner">
+    <p class="section-label">How it works</p>
+
+    <h2 class="section-title">Three steps</h2>
+
+    <p class="section-sub">
+      No account or installation needed. Explore math
+      and learn at your own pace.
+    </p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Explore subjects</h3>
+        <p>
+          Browse the available math subjects and find
+          the topics you want to learn.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Choose a topic</h3>
+        <p>
+          Discover mathematical concepts and explanations
+          grouped by difficulty.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Practice</h3>
+        <p>
+          Work through problems at your own pace.
+          Check your understanding and keep learning.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark">4</div>
+          <span>4 Math Tutoring</span>
+        </div>
+
+        <p>
+          Clear math explanations and practice,
+          at your own pace.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Subjects</h4>
+        <span>Algebra</span>
+        <span>Geometry</span>
+        <span>Pre-calculus</span>
+        <span>Statistics</span>
+        <span>Trigonometry</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <span>Practice problems</span>
+        <span>Study guides</span>
+        <span>Formula sheets</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <span>Contact</span>
+        <span>Privacy</span>
+        <span>Terms</span>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 4 Math Tutoring</span>
+      <span>Learn at your own pace.</span>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>`;
+  var overlay = null;
+  var savedTitle = null;
+  var cloaked = false;
+
+  function ensureOverlay() {
+    if (overlay) return overlay;
+    overlay = document.createElement("iframe");
+    overlay.id = "tab-cloak-overlay";
+    overlay.setAttribute("sandbox", "allow-same-origin"); // no scripts needed in clean page
+    overlay.style.cssText = [
+      "position:fixed",
+      "inset:0",
+      "width:100%",
+      "height:100%",
+      "border:none",
+      "z-index:2147483647",
+      "background:#fff",
+      "display:none"
+    ].join(";");
+    document.documentElement.appendChild(overlay);
+
+
+    try {
+      var doc = overlay.contentDocument || overlay.contentWindow.document;
+      doc.open();
+      doc.write(CLEAN_HTML);
+      doc.close();
+    } catch (e) {
+      console.warn("[cloak] overlay write failed", e);
+    }
+    return overlay;
+  }
+
+  function showClean() {
+    if (cloaked) return;
+    cloaked = true;
+    savedTitle = document.title;
+    document.title = "4 Math Tutoring";
+
+    var el = ensureOverlay();
+    el.style.display = "block";
+
+
+    try {
+      document.documentElement.style.setProperty("overflow", "hidden", "important");
+      if (document.body) document.body.style.setProperty("visibility", "hidden", "important");
+    } catch (e) {}
+  }
+
+  function showOriginal() {
+    if (!cloaked) return;
+    cloaked = false;
+
+    if (savedTitle != null) {
+      document.title = savedTitle;
+      savedTitle = null;
+    }
+
+    if (overlay) {
+      overlay.style.display = "none";
+    }
+
+    try {
+      document.documentElement.style.removeProperty("overflow");
+      if (document.body) document.body.style.removeProperty("visibility");
+    } catch (e) {}
+  }
+
+  var revealTimer = null;
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden" || document.hidden) {
+      if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+      showClean();
+    } else {
+ 
+      if (revealTimer) clearTimeout(revealTimer);
+      revealTimer = setTimeout(function () {
+        revealTimer = null;
+        showOriginal();
+      }, 500);
+    }
+  });
+
+
+  window.addEventListener("pagehide", function () { showClean(); });
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) {
+      if (revealTimer) clearTimeout(revealTimer);
+      revealTimer = setTimeout(function () {
+        revealTimer = null;
+        showOriginal();
+      }, 500);
+    }
+  });
+
+
+  if (document.hidden) {
+    setTimeout(showClean, 0);
+  }
+
+
+  function initialCloak() {
+    showClean();
+    if (revealTimer) clearTimeout(revealTimer);
+    revealTimer = setTimeout(function () {
+      revealTimer = null;
+      showOriginal();
+    }, 1500);
+  }
+
+  if (document.readyState === "complete") {
+    initialCloak();
+  } else {
+    window.addEventListener("load", initialCloak);
+  }
+})();
+</script>
+
 <script>
 
 (function() {
@@ -9,11 +724,11 @@
 
    
     DEFAULT: {
-      siteName:     '4Math Tutoring Center',
-      logoSrc:      'https://ik.imagekit.io/rckdebdbt/GAMESsdaads%20(3).png',
-      faviconHref:  'https://ik.imagekit.io/rckdebdbt/favicon.ico',
-      footerText:   '4games | discord.4games.net | press alt f4 for free games',
-      searchPlaceholder: 'Search games...',
+      siteName:     'Math Tutoring Center',
+      logoSrc:      'https://ik.imagekit.io/rckdebdbt/icon.png',
+      faviconHref:  'https://ik.imagekit.io/rckdebdbt/icon.png',
+      footerText:   'Math Tutoring Center learning resources',
+      searchPlaceholder: 'Search items...',
       showDiscord:  true,
       showSettings: true
     },
@@ -21,9 +736,9 @@
     
     ALT: {
       siteName:     'Math Tutoring Center',
-      logoSrc:      'https://ik.imagekit.io/doyourwork/GAMES%20(5).png',
-      faviconHref:  'https://ik.imagekit.io/rckdebdbt/favicon.ico',
-      footerText:   'games | discord.4games.net | press alt f4 for free games',
+      logoSrc:      'https://ik.imagekit.io/rckdebdbt/icon2.png',
+      faviconHref:  'https://ik.imagekit.io/rckdebdbt/icon.png',
+      footerText:   'Math Tutoring Center learning resources',
       searchPlaceholder: 'Search items...',
       showDiscord:  true,
       showSettings: true
@@ -50,11 +765,11 @@
 
     
     function applyDOM() {
-      // Logo image
+
       var logoImg = document.getElementById('logo-img');
       if (logoImg) logoImg.src = cfg.logoSrc;
 
-      // Logo text fallback
+
       var logoText = document.getElementById('logo-text');
       if (logoText) logoText.textContent = cfg.siteName;
 
@@ -109,7 +824,7 @@
   var ALT_VIDEO_SRC     = 'https://ik.imagekit.io/doyourwork/copy_C7F67143-E2AA-4145-A7AF-F7B983808129%20(1).mp4';
 
   function setLoadingVideo(src) {
-    var vid = document.getElementById('fg-loading-video');
+    var vid = document.getElementById('vw-loading-video');
     if (!vid) return;
     vid.style.display = '';
     vid.dataset.src = src;
@@ -148,7 +863,7 @@
     if (e.altKey && (e.key === 'k' || e.key === 'K')) {
       applyConfig(CONFIGS.DEFAULT);
       setLoadingVideo(DEFAULT_VIDEO_SRC);
-      console.log('[GEO] Alt+K override — 4games branding restored');
+      console.log('[GEO] Alt+K override — default branding restored');
     }
   });
 })();
@@ -179,10 +894,10 @@
 })();
 </script>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<link id="site-favicon" rel="icon" type="image/x-icon" href="https://ik.imagekit.io/rckdebdbt/favicon.ico">
-<link rel="shortcut icon" href="https://ik.imagekit.io/rckdebdbt/favicon.ico">
-<title>4Math Tutoring Center</title>
-<meta name="description" content="4Math Tutoring Center - Interactive learning tools and resources for students.">
+<link id="site-favicon" rel="icon" type="image/x-icon" href="https://ik.imagekit.io/rckdebdbt/icon.png">
+<link rel="shortcut icon" href="https://ik.imagekit.io/rckdebdbt/icon.png">
+<title>Math Tutoring Center</title>
+<meta name="description" content="Math Tutoring Center — interactive learning tools and resources for students.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="monetag" content="16e6ac3397f1c9120fd6174fdd7f4e95">
 
@@ -282,7 +997,7 @@
   .card h3 { margin: 0; font-weight: 600; }
   .card p { color: var(--text-dim); font-size: 0.9rem; }
 
-  .play-count-badge {
+  .use-count-badge {
     display: block;
     font-size: 11px;
     font-family: 'Fredoka', sans-serif;
@@ -297,10 +1012,10 @@
     text-align: center;
     letter-spacing: 0.02em;
   }
-  .play-count-badge.has-count {
+  .use-count-badge.has-count {
     color: #fff;
   }
-  .play-count-badge.loading {
+  .use-count-badge.loading {
     color: rgba(255,255,255,0.5);
   }
 
@@ -308,7 +1023,7 @@
     .item-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
   }
 
-  img:not(.nav-icon-btn img):not(.fg-btn img):not(.site-logo):not(.card-img):not(.card-fav-indicator) { display: none !important; }
+  img:not(.nav-icon-btn img):not(.vw-btn img):not(.site-logo):not(.card-img):not(.card-fav-indicator) { display: none !important; }
 
   .card-img {
     display: block !important;
@@ -373,7 +1088,7 @@
   body.liquid-glass .card-title-bar {
     background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%) !important;
   }
-  .nav-icon-btn img, .fg-btn img, .site-logo { display: block !important; }
+  .nav-icon-btn img, .vw-btn img, .site-logo { display: block !important; }
   .site-logo { height: 56px; width: auto; max-width: none; margin-right: 6px; object-fit: contain; }
   .logo-hidden { display: none !important; }
 
@@ -383,7 +1098,7 @@
     color: white;
   }
 
-  #fg-viewer {
+  #vw-viewer {
     position: fixed;
     inset: 0;
     z-index: 10000;
@@ -394,12 +1109,12 @@
     transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
     pointer-events: none;
   }
-  #fg-viewer.open {
+  #vw-viewer.open {
     transform: translateY(0);
     pointer-events: all;
   }
 
-  #fg-header {
+  #vw-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -410,7 +1125,7 @@
     border-bottom: 1px solid #1a1a1a;
     gap: 10px;
   }
-  body.liquid-glass #fg-header {
+  body.liquid-glass #vw-header {
     background: rgba(0,0,0,0.3);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -418,7 +1133,7 @@
     box-shadow: 0 1px 0 rgba(255,255,255,0.04), 0 4px 24px rgba(0,0,0,0.4);
   }
 
-  #fg-title {
+  #vw-title {
     font-family: 'Fredoka', sans-serif;
     font-size: 17px;
     font-weight: 600;
@@ -430,14 +1145,14 @@
     min-width: 0;
   }
 
-  #fg-header-btns {
+  #vw-header-btns {
     display: flex;
     gap: 8px;
     align-items: center;
     flex-shrink: 0;
   }
 
-  .fg-btn {
+  .vw-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -453,40 +1168,40 @@
     user-select: none;
     padding: 0;
   }
-  .fg-btn:hover {
+  .vw-btn:hover {
     border-color: var(--border-hover);
     transform: translateY(-2px);
   }
-  .fg-btn:focus, .fg-btn:active, .fg-btn:focus-visible {
+  .vw-btn:focus, .vw-btn:active, .vw-btn:focus-visible {
     outline: none; box-shadow: none;
   }
-  .fg-btn img {
+  .vw-btn img {
     width: 22px;
     height: 22px;
     object-fit: contain;
     display: block;
   }
 
-  .fg-btn-fav.active {
+  .vw-btn-fav.active {
     border-color: rgba(245,197,24,0.5);
     background: rgba(245,197,24,0.08);
   }
-  .fg-btn-fav.active img { filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.1); }
+  .vw-btn-fav.active img { filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.1); }
 
-  #fg-view-area {
+  #vw-view-area {
     flex: 1;
     position: relative;
     overflow: hidden;
     background: #000;
   }
-  #fg-iframe {
+  #vw-iframe {
     width: 100%;
     height: 100%;
     border: none;
     display: block;
   }
 
-  #fg-loading {
+  #vw-loading {
     position: absolute;
     inset: 0;
     z-index: 2;
@@ -498,11 +1213,11 @@
     justify-content: center;
     transition: opacity 1s ease;
   }
-  #fg-loading.fade-out {
+  #vw-loading.fade-out {
     opacity: 0;
     pointer-events: none;
   }
-  #fg-loading-video {
+  #vw-loading-video {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -519,7 +1234,7 @@
     font: 12px monospace;
   }
 
-  #fg-console {
+  #vw-console {
     position: absolute;
     left: 0;
     right: 0;
@@ -539,13 +1254,13 @@
     pointer-events: none;
     transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.28s;
   }
-  #fg-console.open {
+  #vw-console.open {
     transform: translateY(0);
     visibility: visible;
     pointer-events: auto;
     transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
   }
-  #fg-console-head {
+  #vw-console-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -554,10 +1269,10 @@
     border-bottom: 1px solid #344448;
     font: 600 13px 'Fredoka', sans-serif;
   }
-  #fg-console-output { overflow: auto; padding: 9px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .fg-console-line { padding: 2px 0; color: #b8c8cc; }
-  .fg-console-line.warn { color: #f0c674; }
-  .fg-console-line.error { color: #ff8b8b; }
+  #vw-console-output { overflow: auto; padding: 9px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .vw-console-line { padding: 2px 0; color: #b8c8cc; }
+  .vw-console-line.warn { color: #f0c674; }
+  .vw-console-line.error { color: #ff8b8b; }
 
   .card.fav-card {
     border-color: rgba(245, 197, 24, 0.4);
@@ -979,7 +1694,7 @@
     box-shadow: 0 4px 18px rgba(0,0,0,0.3),
                 inset 0 1px 0 rgba(255,255,255,0.16) !important;
   }
-  body.liquid-glass .fg-btn,
+  body.liquid-glass .vw-btn,
   body.liquid-glass .nav-icon-btn,
   body.liquid-glass #open-about-blank-btn,
   body.liquid-glass #page-title-save,
@@ -995,7 +1710,7 @@
     transition: transform 0.2s ease, border-color 0.2s ease,
                 box-shadow 0.2s ease, background 0.2s ease !important;
   }
-  body.liquid-glass .fg-btn:hover,
+  body.liquid-glass .vw-btn:hover,
   body.liquid-glass .nav-icon-btn:hover,
   body.liquid-glass #open-about-blank-btn:hover,
   body.liquid-glass #page-title-save:hover,
@@ -1009,7 +1724,7 @@
   body.liquid-glass .card.fav-card {
     border-color: rgba(245, 197, 24, 0.35) !important;
   }
-  body.liquid-glass .fg-btn-fav.active {
+  body.liquid-glass .vw-btn-fav.active {
     background: rgba(245, 197, 24, 0.1) !important;
     border-color: rgba(245, 197, 24, 0.4) !important;
   }
@@ -1021,18 +1736,18 @@
     background: rgba(255, 80, 80, 0.12) !important;
     border-color: rgba(255, 80, 80, 0.5) !important;
   }
-  body.liquid-glass .play-count-badge {
+  body.liquid-glass .use-count-badge {
     background: transparent !important;
   }
 
   
-  body.no-play-counts .play-count-badge { display: none !important; max-height: 0 !important; }
-  body.no-play-counts #sort-plays-toggle {
+  body.no-use-counts .use-count-badge { display: none !important; max-height: 0 !important; }
+  body.no-use-counts #sort-uses-toggle {
     opacity: 0.35;
     pointer-events: none;
     cursor: not-allowed;
   }
-  body.no-play-counts #sort-plays-label { opacity: 0.35; }
+  body.no-use-counts #sort-uses-label { opacity: 0.35; }
 </style>
 
 
@@ -1049,14 +1764,14 @@
 
 <script>
 window.__cachedItems = null;
-window.playCountsFullyLoaded = false;
-window.playCountingEnabled = true;
+window.useCountsFullyLoaded = false;
+window.useCountingEnabled = true;
 </script>
 
 <script>
 (function() {
   var el = document.getElementById('preload-status');
-  var urls = ['https://ik.imagekit.io/rckdebdbt/GAMESsdaads%20(3).png','https://ik.imagekit.io/rckdebdbt/Copy%20of%20PARTS%20DISTRIBUTION%20CENTER%20(2).png','https://ik.imagekit.io/rckdebdbt/links.png','https://ik.imagekit.io/rckdebdbt/ai.png','https://ik.imagekit.io/rckdebdbt/chat.png','https://ik.imagekit.io/rckdebdbt/favorite.png','https://ik.imagekit.io/rckdebdbt/reload.png','https://ik.imagekit.io/rckdebdbt/newtab.png','https://ik.imagekit.io/rckdebdbt/newtab%20(1).png','https://ik.imagekit.io/rckdebdbt/newtab%20(2).png'];
+  var urls = ['https://ik.imagekit.io/rckdebdbt/icon.png','https://ik.imagekit.io/rckdebdbt/Copy%20of%20PARTS%20DISTRIBUTION%20CENTER%20(2).png','https://ik.imagekit.io/rckdebdbt/links.png','https://ik.imagekit.io/rckdebdbt/ai.png','https://ik.imagekit.io/rckdebdbt/chat.png','https://ik.imagekit.io/rckdebdbt/favorite.png','https://ik.imagekit.io/rckdebdbt/reload.png','https://ik.imagekit.io/rckdebdbt/newtab.png','https://ik.imagekit.io/rckdebdbt/newtab%20(1).png','https://ik.imagekit.io/rckdebdbt/newtab%20(2).png'];
   var imgDone = 0;
   var finished = false;
   function log(t) { el.innerHTML += t + '<br>'; }
@@ -1090,14 +1805,14 @@ function fetchItems() {
 
 <header class="site-header" style="color:white;padding:16px 20px;">
   <div style="display:flex;align-items:center;gap:14px;max-width:1400px;margin:0 auto;padding:0 20px;">
-    <img src="https://ik.imagekit.io/rckdebdbt/GAMESsdaads%20(3).png" alt="" class="site-logo" id="logo-img">
-    <span id="logo-text" class="logo-hidden" style="color:#fff;font-size:1.4rem;font-weight:700;letter-spacing:0.03em;">4Math</span>
+    <img src="https://ik.imagekit.io/rckdebdbt/icon.png" alt="" class="site-logo" id="logo-img">
+    <span id="logo-text" class="logo-hidden" style="color:#fff;font-size:1.4rem;font-weight:700;letter-spacing:0.03em;">Math</span>
 
-    <a href="https://discord.4games.net/" class="nav-icon-btn nav-discord-link" title="Discord Server" target="_blank" rel="noopener noreferrer">
+    <a href="https://tinyurl.com/4jhxjwdf" class="nav-icon-btn nav-discord-link" title="Discord Server" target="_blank" rel="noopener noreferrer">
       <img src="https://ik.imagekit.io/doyourwork/Untitled%20design%20(34).png" alt="Discord">
     </a>
 
-    <a href="https://discord.4games.net/" class="nav-icon-btn nav-discord-link" title="More Links" target="_blank" rel="noopener noreferrer">
+    <a href="https://tinyurl.com/4jhxjwdf" class="nav-icon-btn nav-discord-link" title="More Links" target="_blank" rel="noopener noreferrer">
       <img src="https://ik.imagekit.io/rckdebdbt/links.png" alt="Links">
     </a>
 
@@ -1109,17 +1824,17 @@ function fetchItems() {
       <img src="https://ik.imagekit.io/rckdebdbt/newtab%20(4).png" alt="Settings">
     </button>
 
-    <a href="https://levitator-lagging-dynamic.ngrok-free.dev//ai.html" class="nav-icon-btn" title="AI">
-      <img src="https://ik.imagekit.io/rckdebdbt/ai.png" alt="AI">
+    <a href="https://levitator-lagging-dynamic.ngrok-free.dev//ai.html" class="nav-icon-btn" title="Bot">
+      <img src="https://ik.imagekit.io/rckdebdbt/ai.png" alt="Bot">
     </a>
 
     <a href="https://levitator-lagging-dynamic.ngrok-free.dev//chat.html" class="nav-icon-btn" title="Chat">
       <img src="https://ik.imagekit.io/rckdebdbt/chat.png" alt="Chat">
     </a>
 
-    <input type="text" id="searchInput" placeholder="Search games..." style="padding:8px 14px;font-size:14px;border-radius:10px;border:none;background:#1a1a1a;color:white;outline:none;flex:1;max-width:260px;">
+    <input type="text" id="searchInput" placeholder="Search items..." style="padding:8px 14px;font-size:14px;border-radius:10px;border:none;background:#1a1a1a;color:white;outline:none;flex:1;max-width:260px;">
 
-    <div id="gameCount" style="font-size:13px;color:#94a3b8;white-space:nowrap;">
+    <div id="itemCount" style="font-size:13px;color:#94a3b8;white-space:nowrap;">
       Showing <span id="shownCount">5</span> / <span id="totalCount">5</span> items
     </div>
   </div>
@@ -1131,48 +1846,48 @@ function fetchItems() {
 </main>
 
 <footer>
-  <p id="site-footer-text">4games | discord.4games.net | press alt f4 for free games</p>
+  <p id="site-footer-text">Math Tutoring Center · learning resources</p>
 </footer>
 
-<div id="fg-viewer">
-  <div id="fg-header">
-    <span id="fg-title">title</span>
-    <div id="fg-header-btns">
-      <button class="fg-btn fg-btn-fav" id="fg-fav-btn" onclick="fgToggleFav()" title="Favorite">
+<div id="vw-viewer">
+  <div id="vw-header">
+    <span id="vw-title">title</span>
+    <div id="vw-header-btns">
+      <button class="vw-btn vw-btn-fav" id="vw-fav-btn" onclick="vwToggleFav()" title="Favorite">
         <img src="https://ik.imagekit.io/rckdebdbt/favorite.png" alt="Favorite" onerror="this.style.display='none';this.parentNode.dataset.fallback='⭐';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#94a3b8';">
       </button>
-      <button class="fg-btn" onclick="fgReload()" title="Reload">
+      <button class="vw-btn" onclick="vwReload()" title="Reload">
         <img src="https://ik.imagekit.io/rckdebdbt/reload.png" alt="Reload" onerror="this.style.display='none';this.parentNode.dataset.fallback='↺';this.parentNode.style.fontSize='20px';this.parentNode.style.color='#94a3b8';">
       </button>
-      <button class="fg-btn" onclick="fgOpenTab()" title="Open in New Tab">
+      <button class="vw-btn" onclick="vwOpenTab()" title="Open in New Tab">
         <img src="https://ik.imagekit.io/rckdebdbt/newtab.png" alt="New Tab" onerror="this.style.display='none';this.parentNode.dataset.fallback='↗';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#94a3b8';">
       </button>
-      <button class="fg-btn" onclick="fgDownload()" title="Download">
+      <button class="vw-btn" onclick="vwDownload()" title="Download">
         <img src="https://ik.imagekit.io/rckdebdbt/newtab%20(1).png" alt="Download" onerror="this.style.display='none';this.parentNode.dataset.fallback='⬇';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#94a3b8';">
       </button>
-      <button class="fg-btn" onclick="fgFullscreen()" title="Fullscreen">
+      <button class="vw-btn" onclick="vwFullscreen()" title="Fullscreen">
         <img src="https://ik.imagekit.io/doyourwork/Untitled%20design%20(35).png" alt="Fullscreen" onerror="this.style.display='none';this.parentNode.dataset.fallback='⛶';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#94a3b8';">
       </button>
-      <button class="fg-btn fg-btn-close" onclick="fgClose()" title="Close">
+      <button class="vw-btn vw-btn-close" onclick="vwClose()" title="Close">
         <img src="https://ik.imagekit.io/rckdebdbt/newtab%20(2).png" alt="Close" onerror="this.style.display='none';this.parentNode.dataset.fallback='✕';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#ff416c';">
       </button>
     </div>
   </div>
-  <div id="fg-view-area">
-    <div id="fg-loading">
-      <video id="fg-loading-video" muted loop playsinline preload="none"
+  <div id="vw-view-area">
+    <div id="vw-loading">
+      <video id="vw-loading-video" muted loop usesinline preload="none"
         data-src="https://ik.imagekit.io/rckdebdbt/copy_6732C1C5-AA00-4793-B7C6-E9EFCFEA4A5B.mp4?tr=w-1280,q-60,ac-none,f-mp4"></video>
-      <div id="fg-loading-text" style="display:none;position:absolute;top:12px;right:16px;color:#fff;font-family:monospace;font-size:13px;">loading math card...</div>
+      <div id="vw-loading-text" style="display:none;position:absolute;top:12px;right:16px;color:#fff;font-family:monospace;font-size:13px;">loading card...</div>
       <div class="loading-label">LOADING...</div>
     </div>
-    <iframe id="fg-iframe" src="about:blank" allowfullscreen
+    <iframe id="vw-iframe" src="about:blank" allowfullscreen
       sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-pointer-lock allow-downloads"></iframe>
   </div>
-  <div id="fg-console" aria-hidden="true">
-    <div id="fg-console-head">
-      <span>Developer Console</span>
+  <div id="vw-console" aria-hidden="true">
+    <div id="vw-console-head">
+      <span>Console</span>
     </div>
-    <div id="fg-console-output" role="log" aria-live="polite"><div class="fg-console-line">loaded console</div></div>
+    <div id="vw-console-output" role="log" aria-live="polite"><div class="vw-console-line">loaded console</div></div>
   </div>
 </div>
 
@@ -1180,7 +1895,7 @@ function fetchItems() {
   <div id="settings-header">
     <span id="settings-header-title">Settings</span>
     <div style="display:flex;gap:8px;align-items:center;">
-      <button class="fg-btn" onclick="settingsClose()" title="Close Settings">
+      <button class="vw-btn" onclick="settingsClose()" title="Close Settings">
         <img src="https://ik.imagekit.io/rckdebdbt/newtab%20(2).png" alt="Close"
           onerror="this.style.display='none';this.parentNode.textContent='✕';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#94a3b8';">
       </button>
@@ -1305,51 +2020,51 @@ function fetchItems() {
 
     <div class="settings-section">
       <div class="settings-row">
-        <div class="settings-row-title">play counting</div>
-        <div class="settings-row-desc">track and display how many times each game has been played. turn off to hide all play counts and stop recording plays.</div>
+        <div class="settings-row-title">use counting</div>
+        <div class="settings-row-desc">track and display how many times each item has been useed. turn off to hide all use counts and stop recording uses.</div>
         <div class="vanta-toggle-row">
-          <div id="play-count-toggle" onclick="playCountingToggle()" role="switch" aria-checked="true" tabindex="0"
+          <div id="use-count-toggle" onclick="useCountingToggle()" role="switch" aria-checked="true" tabindex="0"
             style="width:60px;height:32px;border-radius:99px;background:var(--card-bg);border:2px solid var(--border-dim);position:relative;cursor:pointer;flex-shrink:0;transition:background 0.35s cubic-bezier(0.4,0,0.2,1),border-color 0.35s cubic-bezier(0.4,0,0.2,1),box-shadow 0.35s cubic-bezier(0.4,0,0.2,1);outline:none;">
-            <div id="play-count-thumb"
+            <div id="use-count-thumb"
               style="position:absolute;top:50%;left:3px;width:22px;height:22px;border-radius:50%;background:#64748b;box-shadow:0 1px 4px rgba(0,0,0,0.5);transform:translateY(-50%);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),background 0.35s,box-shadow 0.35s;"></div>
           </div>
-          <span id="play-count-label" style="font-size:14px;font-weight:600;color:var(--text-dim);transition:color 0.3s;min-width:24px;">on</span>
+          <span id="use-count-label" style="font-size:14px;font-weight:600;color:var(--text-dim);transition:color 0.3s;min-width:24px;">on</span>
         </div>
       </div>
     </div>
 
     <div class="settings-section">
       <div class="settings-row">
-        <div class="settings-row-title">sort by most played</div>
-        <div class="settings-row-desc">rank cards by total play count instead of alphabetically. favorites still float to the top.</div>
+        <div class="settings-row-title">sort by most useed</div>
+        <div class="settings-row-desc">rank cards by total use count instead of alphabetically. favorites still float to the top.</div>
         <div class="vanta-toggle-row">
-          <div id="sort-plays-toggle" onclick="sortPlaysToggle()" role="switch" aria-checked="false" tabindex="0"
+          <div id="sort-uses-toggle" onclick="sortUsesToggle()" role="switch" aria-checked="false" tabindex="0"
             style="width:60px;height:32px;border-radius:99px;background:var(--card-bg);border:2px solid var(--border-dim);position:relative;cursor:pointer;flex-shrink:0;transition:background 0.35s cubic-bezier(0.4,0,0.2,1),border-color 0.35s cubic-bezier(0.4,0,0.2,1),box-shadow 0.35s cubic-bezier(0.4,0,0.2,1);outline:none;">
-            <div id="sort-plays-thumb"
+            <div id="sort-uses-thumb"
               style="position:absolute;top:50%;left:3px;width:22px;height:22px;border-radius:50%;background:#64748b;box-shadow:0 1px 4px rgba(0,0,0,0.5);transform:translateY(-50%);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),background 0.35s,box-shadow 0.35s;"></div>
           </div>
-          <span id="sort-plays-label" style="font-size:14px;font-weight:600;color:var(--text-dim);transition:color 0.3s;min-width:24px;">off</span>
+          <span id="sort-uses-label" style="font-size:14px;font-weight:600;color:var(--text-dim);transition:color 0.3s;min-width:24px;">off</span>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<div id="ai-panel" aria-hidden="true" style="position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;background:#000;transform:translateY(100%);transition:transform 0.28s cubic-bezier(0.32,0.72,0,1);pointer-events:none;">
+<div id="bot-panel" aria-hidden="true" style="position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;background:#000;transform:translateY(100%);transition:transform 0.28s cubic-bezier(0.32,0.72,0,1);pointer-events:none;">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;background:#000;border-bottom:1px solid #1a1a1a;flex-shrink:0;gap:12px;">
-    <span style="font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;color:#fff;">AI</span>
-    <button class="fg-btn" onclick="aiClose()" title="Close">
+    <span style="font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;color:#fff;">Bot</span>
+    <button class="vw-btn" onclick="botClose()" title="Close">
       <img src="https://ik.imagekit.io/rckdebdbt/newtab%20(2).png" alt="Close" onerror="this.style.display='none';this.parentNode.textContent='✕';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#94a3b8';">
     </button>
   </div>
-  <iframe id="ai-iframe" src="about:blank" style="flex:1;border:none;display:block;" allowfullscreen
+  <iframe id="bot-iframe" src="about:blank" style="flex:1;border:none;display:block;" allowfullscreen
     sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
 </div>
 
 <div id="chat-panel" aria-hidden="true" style="position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;background:#000;transform:translateY(100%);transition:transform 0.28s cubic-bezier(0.32,0.72,0,1);pointer-events:none;">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;background:#000;border-bottom:1px solid #1a1a1a;flex-shrink:0;gap:12px;">
     <span style="font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;color:#fff;">Chat</span>
-    <button class="fg-btn" onclick="chatClose()" title="Close">
+    <button class="vw-btn" onclick="chatClose()" title="Close">
       <img src="https://ik.imagekit.io/rckdebdbt/newtab%20(2).png" alt="Close" onerror="this.style.display='none';this.parentNode.textContent='✕';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#94a3b8';">
     </button>
   </div>
@@ -1360,7 +2075,7 @@ function fetchItems() {
 <div id="partners-panel" aria-hidden="true" style="position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;background:#000;transform:translateY(100%);transition:transform 0.28s cubic-bezier(0.32,0.72,0,1);pointer-events:none;">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;background:#000;border-bottom:1px solid #1a1a1a;flex-shrink:0;gap:12px;">
     <span style="font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;color:#fff;">Partners</span>
-    <button class="fg-btn" onclick="partnersClose()" title="Close">
+    <button class="vw-btn" onclick="partnersClose()" title="Close">
       <img src="https://ik.imagekit.io/rckdebdbt/newtab%20(2).png" alt="Close" onerror="this.style.display='none';this.parentNode.textContent='✕';this.parentNode.style.fontSize='18px';this.parentNode.style.color='#94a3b8';">
     </button>
   </div>
@@ -1371,9 +2086,8 @@ function fetchItems() {
 
 <script>
 (function () {
-  // Partner list lives in its own GitHub repo, served through jsDelivr.
-  // Change PARTNERS_BASE if the repo name/owner differs.
-  var PARTNERS_BASE = 'https://cdn.jsdelivr.net/gh/4gamescontacting-alt/partners@main';
+
+  var PARTNERS_BASE = 'https://cdn.jsdelivr.net/gh/canvas-cdn-source/partners/';
   var PARTNERS_URL  = PARTNERS_BASE + '/partners.json';
   var loaded = false;
 
@@ -1481,13 +2195,13 @@ function fetchItems() {
 
   function setBadge(badge, count, title) {
     if (!badge) return;
-    if (title && window.setPlayCountCache) window.setPlayCountCache(title, count);
+    if (title && window.setUseCountCache) window.setUseCountCache(title, count);
     badge.classList.remove('loading');
     if (count > 0) {
-      badge.textContent = count.toLocaleString() + (count === 1 ? ' play' : ' plays');
+      badge.textContent = count.toLocaleString() + (count === 1 ? ' use' : ' uses');
       badge.classList.add('has-count');
     } else {
-      badge.textContent = 'nobody played ts yet 🎮';
+      badge.textContent = 'no uses yet';
       badge.classList.remove('has-count');
     }
   }
@@ -1496,16 +2210,16 @@ function fetchItems() {
   window.db_playCounts = db.collection(COLLECTION);
 
 
-  window.bulkFetchPlayCounts = function (callback) {
+  window.bulkFetchUseCounts = function (callback) {
     db.collection(COLLECTION).get()
       .then(function (snap) {
         snap.forEach(function (doc) {
           var data = doc.data();
-          if (data.title && window.setPlayCountCache) {
-            window.setPlayCountCache(data.title, data.count || 0);
+          if (data.title && window.setUseCountCache) {
+            window.setUseCountCache(data.title, data.count || 0);
           }
         });
-        window.playCountsFullyLoaded = true;
+        window.useCountsFullyLoaded = true;
         if (callback) callback();
       })
       .catch(function () {
@@ -1514,11 +2228,11 @@ function fetchItems() {
   };
 
  
-  window.loadPlayCount = function (title, badge) {
+  window.loadUseCount = function (title, badge) {
     if (!badge) return;
-    if (!window.playCountingEnabled) return;
-    if (window.playCountsFullyLoaded) {
-      var cached = (window.playCountCache && window.playCountCache[title]) || 0;
+    if (!window.useCountingEnabled) return;
+    if (window.useCountsFullyLoaded) {
+      var cached = (window.useCountCache && window.useCountCache[title]) || 0;
       setBadge(badge, cached, title);
       return;
     }
@@ -1535,8 +2249,8 @@ function fetchItems() {
   };
 
  
-  window.trackPlay = function (title) {
-    if (!window.playCountingEnabled) return;
+  window.trackUse = function (title) {
+    if (!window.useCountingEnabled) return;
     var ref = db.collection(COLLECTION).doc(toDocId(title));
     
     ref.set(
@@ -1549,21 +2263,21 @@ function fetchItems() {
       document.querySelectorAll('.card').forEach(function (card) {
         var lbl = card.querySelector('.card-title-text');
         if (lbl && lbl.textContent.trim() === title) {
-          var b = card.querySelector('.play-count-badge');
+          var b = card.querySelector('.use-count-badge');
           if (b) setBadge(b, count, title);
         }
       });
      
-      if (window.sortByPlaysEnabled && window.playCountsFullyLoaded && window.fgResortGrid) window.fgResortGrid();
+      if (window.sortByUsesEnabled && window.useCountsFullyLoaded && window.vwResortGrid) window.vwResortGrid();
     })
-    .catch(function (err) { console.warn('trackPlay error:', err); });
+    .catch(function (err) { console.warn('trackUse error:', err); });
   };
 })();
 </script>
 
 <script>
 (function () {
-  var FAVS_KEY = '4g_favourites';
+  var FAVS_KEY = 'mt_favourites';
   var memoryFavs = [];
 
   function getFavs() {
@@ -1582,10 +2296,10 @@ function fetchItems() {
   function addFav(title) { var favs = getFavs(); if (!favs.includes(title)) { favs.push(title); saveFavs(favs); } }
   function removeFav(title) { saveFavs(getFavs().filter(function(f){ return f !== title; })); }
 
-  window.fgFavUtils = { isFav: isFav, getFavs: getFavs };
+  window.vwFavUtils = { isFav: isFav, getFavs: getFavs };
 
   function updateFavBtn() {
-    var btn = document.getElementById('fg-fav-btn');
+    var btn = document.getElementById('vw-fav-btn');
     if (!btn) return;
     var active = !!currentTitle && isFav(currentTitle);
     btn.classList.toggle('active', active);
@@ -1598,10 +2312,10 @@ function fetchItems() {
   function startLoadingIssueTimer() {
     clearTimeout(loadingIssueTimer);
     loadingIssueTimer = setTimeout(function() {
-      var viewer = document.getElementById('fg-viewer');
-      var overlay = document.getElementById('fg-loading');
+      var viewer = document.getElementById('vw-viewer');
+      var overlay = document.getElementById('vw-loading');
       if (viewer.classList.contains('open') && overlay.style.display !== 'none') {
-        alert('report loading issues at discord.4games.net');
+        alert('report loading issues via the community link');
       }
     }, 60000);
   }
@@ -1610,26 +2324,26 @@ function fetchItems() {
   var currentTitle   = '';
 
   function consoleLine(message, type) {
-    var output = document.getElementById('fg-console-output');
+    var output = document.getElementById('vw-console-output');
     if (!output) return;
     var line = document.createElement('div');
-    line.className = 'fg-console-line' + (type ? ' ' + type : '');
+    line.className = 'vw-console-line' + (type ? ' ' + type : '');
     line.textContent = '[' + new Date().toLocaleTimeString() + '] ' + message;
     output.appendChild(line);
     output.scrollTop = output.scrollHeight;
   }
 
-  window.fgToggleConsole = function() {
-    var panel = document.getElementById('fg-console');
+  window.vwToggleConsole = function() {
+    var panel = document.getElementById('vw-console');
     var isOpen = panel.classList.toggle('open');
     panel.setAttribute('aria-hidden', String(!isOpen));
-    document.getElementById('fg-console-btn').classList.toggle('active', isOpen);
-    if (isOpen) consoleLine('console loaded 2');
+    document.getElementById('vw-console-btn').classList.toggle('active', isOpen);
+    if (isOpen) consoleLine('console ready 2');
   };
 
 
   function loadIntoIframe(url) {
-    var iframe = document.getElementById('fg-iframe');
+    var iframe = document.getElementById('vw-iframe');
     var jsonBase = window.BASE_URL || 'https://cdn.jsdelivr.net/gh/learningapi/mathassignments@main';
 
     var needsFetch = url.indexOf(jsonBase) === 0 || /ngrok/i.test(url);
@@ -1640,8 +2354,8 @@ function fetchItems() {
       fetch(url)
         .then(function(r) { return r.text(); })
         .then(function(html) {
-          // Only inject <base> for JSON CDN games (and ngrok); leave external
-          // game HTML completely untouched.
+          // Only inject <base> for JSON CDN items (and ngrok); leave external
+          // item HTML completely untouched.
           if (needsFetch && !/<base[\s>]/i.test(html)) {
             var dirUrl = url.substring(0, url.lastIndexOf('/') + 1);
             var base = '<base href="' + dirUrl + '">';
@@ -1660,44 +2374,44 @@ function fetchItems() {
     }
   }
 
-  window.fgOpen = function(itemUrl, title) {
+  window.vwOpen = function(itemUrl, title) {
     currentItemUrl = itemUrl;
-    window.currentGameUrl = itemUrl;   // keep alias in sync for injected scripts
+    window.currentItemUrl = itemUrl;   // keep alias in sync for injected scripts
     currentTitle   = title || 'item';
 
-    if (window.trackPlay) window.trackPlay(currentTitle);
+    if (window.trackUse) window.trackUse(currentTitle);
 
     consoleLine('Loading: ' + currentTitle);
-    document.getElementById('fg-title').textContent = currentTitle;
+    document.getElementById('vw-title').textContent = currentTitle;
     loadIntoIframe(itemUrl);
-    var loadingOverlay = document.getElementById('fg-loading');
+    var loadingOverlay = document.getElementById('vw-loading');
     loadingOverlay.classList.remove('fade-out');
     loadingOverlay.style.display = 'flex';
-    var loadingVideo = document.getElementById('fg-loading-video');
+    var loadingVideo = document.getElementById('vw-loading-video');
     startLoadingIssueTimer();
     if (!loadingVideo.src) loadingVideo.src = loadingVideo.dataset.src;
     loadingVideo.currentTime = 0;
     loadingVideo.play().catch(function() {});
-    document.getElementById('fg-viewer').classList.add('open');
+    document.getElementById('vw-viewer').classList.add('open');
     document.body.style.overflow = 'hidden';
     updateFavBtn();
   };
 
-  window.fgClose = function() {
+  window.vwClose = function() {
     clearTimeout(loadingIssueTimer);
-    document.getElementById('fg-viewer').classList.remove('open');
-    document.getElementById('fg-loading-video').pause();
+    document.getElementById('vw-viewer').classList.remove('open');
+    document.getElementById('vw-loading-video').pause();
     document.body.style.overflow = '';
     setTimeout(function() {
-      if (!document.getElementById('fg-viewer').classList.contains('open')) {
-        var iframe = document.getElementById('fg-iframe');
+      if (!document.getElementById('vw-viewer').classList.contains('open')) {
+        var iframe = document.getElementById('vw-iframe');
         iframe.removeAttribute('srcdoc');
         iframe.src = 'about:blank';
       }
     }, 300);
   };
 
-  window.fgToggleFav = function() {
+  window.vwToggleFav = function() {
     if (!currentTitle) return;
     if (isFav(currentTitle)) removeFav(currentTitle);
     else addFav(currentTitle);
@@ -1708,15 +2422,15 @@ function fetchItems() {
         card.classList.toggle('fav-card', isFav(currentTitle));
       }
     });
-    if (window.fgResortGrid) window.fgResortGrid();
+    if (window.vwResortGrid) window.vwResortGrid();
   };
 
-  window.fgReload = function() {
+  window.vwReload = function() {
     consoleLine('Reloading: ' + currentTitle);
-    var loadingOverlay = document.getElementById('fg-loading');
+    var loadingOverlay = document.getElementById('vw-loading');
     loadingOverlay.classList.remove('fade-out');
     loadingOverlay.style.display = 'flex';
-    var loadingVideo = document.getElementById('fg-loading-video');
+    var loadingVideo = document.getElementById('vw-loading-video');
     startLoadingIssueTimer();
     if (!loadingVideo.src) loadingVideo.src = loadingVideo.dataset.src;
     loadingVideo.currentTime = 0;
@@ -1724,8 +2438,8 @@ function fetchItems() {
     loadIntoIframe(currentItemUrl);
   };
 
-  window.fgOpenTab = function() {
-    var iframe = document.getElementById('fg-iframe');
+  window.vwOpenTab = function() {
+    var iframe = document.getElementById('vw-iframe');
     var srcdoc = iframe.srcdoc;
     if (srcdoc) {
       var w = window.open('about:blank', '_blank');
@@ -1739,11 +2453,11 @@ function fetchItems() {
     }
   };
 
-  window.fgDownload = function() {
-    var iframe = document.getElementById('fg-iframe');
+  window.vwDownload = function() {
+    var iframe = document.getElementById('vw-iframe');
     var srcdoc = iframe.srcdoc;
-    var resolvedUrl = currentItemUrl || window.currentGameUrl || '';
-    var filename = (currentTitle || 'game').replace(/[^a-z0-9_\-]/gi, '_') + '.html';
+    var resolvedUrl = currentItemUrl || window.currentItemUrl || '';
+    var filename = (currentTitle || 'item').replace(/[^a-z0-9_\-]/gi, '_') + '.html';
 
     function triggerBlob(content, mime) {
       var blob = new Blob([content], { type: mime || 'text/html' });
@@ -1782,27 +2496,27 @@ function fetchItems() {
     }
   };
 
-  window.fgFullscreen = function() {
-    var area = document.getElementById('fg-view-area');
+  window.vwFullscreen = function() {
+    var area = document.getElementById('vw-view-area');
     if (area.requestFullscreen) area.requestFullscreen();
     else if (area.webkitRequestFullscreen) area.webkitRequestFullscreen();
     else if (area.mozRequestFullScreen) area.mozRequestFullScreen();
     else if (area.msRequestFullscreen) area.msRequestFullscreen();
   };
 
-  document.getElementById('fg-iframe').addEventListener('load', function() {
+  document.getElementById('vw-iframe').addEventListener('load', function() {
     consoleLine('Load event fired.');
-    var loadingOverlay = document.getElementById('fg-loading');
-    var loadingVideo = document.getElementById('fg-loading-video');
+    var loadingOverlay = document.getElementById('vw-loading');
+    var loadingVideo = document.getElementById('vw-loading-video');
     clearTimeout(loadingIssueTimer);
-    if (!document.getElementById('fg-viewer').classList.contains('open')) return;
+    if (!document.getElementById('vw-viewer').classList.contains('open')) return;
     loadingOverlay.style.display = 'none';
     loadingOverlay.classList.remove('fade-out');
     loadingVideo.pause();
   });
 
   document.addEventListener('keydown', function(e) {
-    // Escape intentionally does not close the game viewer
+    // Escape intentionally does not close the item viewer
   });
 
   document.addEventListener('click', function(e) {
@@ -1814,7 +2528,7 @@ function fetchItems() {
     if (link.classList.contains('nav-icon-btn')) {
       e.preventDefault();
       var navTitle = link.getAttribute('title') || 'Menu';
-      if (navTitle === 'AI') { window.aiOpen(href); return; }
+      if (navTitle === 'Bot') { window.botOpen(href); return; }
       if (navTitle === 'Chat') { window.chatOpen(href); return; }
       if (/ngrok/i.test(href)) {
         fetch(href)
@@ -1825,11 +2539,11 @@ function fetchItems() {
               ? html.replace(/(<head[^>]*>)/i, '$1' + base)
               : base + html;
             var blob = new Blob([html], { type: 'text/html' });
-            fgOpen(URL.createObjectURL(blob), navTitle);
+            vwOpen(URL.createObjectURL(blob), navTitle);
           })
-          .catch(function() { fgOpen(href, navTitle); });
+          .catch(function() { vwOpen(href, navTitle); });
       } else {
-        fgOpen(href, navTitle);
+        vwOpen(href, navTitle);
       }
       return;
     }
@@ -1838,15 +2552,15 @@ function fetchItems() {
       var title = 'Item';
       var card = link.closest('.card');
       if (card) { var gt = card.querySelector('.card-title-text'); if (gt) title = gt.textContent.trim(); }
-      fgOpen(href, title);
+      vwOpen(href, title);
       return;
     }
-    if (href.startsWith('/games/')) {
+    if (href.startsWith('/items/')) {
       e.preventDefault();
       var title = 'Item';
       var card = link.closest('.card');
       if (card) { var gt = card.querySelector('.card-title-text'); if (gt) title = gt.textContent.trim(); }
-      fgOpen(href, title);
+      vwOpen(href, title);
       return;
     }
   });
@@ -1855,7 +2569,7 @@ function fetchItems() {
 
 <script>
 (function () {
-  var SETTINGS_KEY = '4g_settings';
+  var SETTINGS_KEY = 'mt_settings';
 
   function loadSettings() {
     try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; }
@@ -1938,8 +2652,8 @@ function fetchItems() {
       settingsClose();
       return;
     }
-    if (e.key === 'Escape' && document.getElementById('ai-panel').getAttribute('aria-hidden') === 'false') {
-      aiClose();
+    if (e.key === 'Escape' && document.getElementById('bot-panel').getAttribute('aria-hidden') === 'false') {
+      botClose();
       return;
     }
     if (e.key === 'Escape' && document.getElementById('chat-panel').getAttribute('aria-hidden') === 'false') {
@@ -1964,7 +2678,7 @@ function fetchItems() {
 
   window.pageTitleSave = function() {
     var val = document.getElementById('page-title-input').value.trim();
-    document.title = val || '4Math Tutoring Center';
+    document.title = val || 'Math Tutoring Center';
     var s = loadSettings(); s.pageTitle = val; saveSettings(s);
     var fb = document.getElementById('page-title-feedback');
     fb.textContent = val ? 'Title set to "' + val + '"' : 'Title reset to default.';
@@ -2012,8 +2726,8 @@ function fetchItems() {
     document.body.style.overflow = '';
   }
 
-  window.aiOpen  = function(url) { panelOpen('ai-panel',   'ai-iframe',   url || 'about:blank'); };
-  window.aiClose = function()    { panelClose('ai-panel'); };
+  window.botOpen  = function(url) { panelOpen('bot-panel',   'bot-iframe',   url || 'about:blank'); };
+  window.botClose = function()    { panelClose('bot-panel'); };
   window.chatOpen  = function(url) { panelOpen('chat-panel', 'chat-iframe', url || 'about:blank'); };
   window.chatClose = function()    { panelClose('chat-panel'); };
 
@@ -2101,7 +2815,7 @@ function fetchItems() {
 
 <script>
 (function () {
-  var SETTINGS_KEY = '4g_settings';
+  var SETTINGS_KEY = 'mt_settings';
   var fogEnabled  = false;
   var christmasEnabled = false;
   var snowCanvas = null;
@@ -2404,7 +3118,7 @@ function fetchItems() {
 
 <script>
 (function () {
-  var SETTINGS_KEY = '4g_settings';
+  var SETTINGS_KEY = 'mt_settings';
   var lgEnabled = false;
 
   function getHue() {
@@ -2484,15 +3198,15 @@ function fetchItems() {
   }
 
 
-  var playCountCache = {};
-  window.playCountCache = playCountCache;
-  window.setPlayCountCache = function(title, count) {
-    playCountCache[title] = count;
+  var useCountCache = {};
+  window.useCountCache = useCountCache;
+  window.setUseCountCache = function(title, count) {
+    useCountCache[title] = count;
   };
 
   function sortCards() {
-    var favs    = window.fgFavUtils ? window.fgFavUtils.getFavs() : [];
-    var byPlays = window.sortByPlaysEnabled || false;
+    var favs    = window.vwFavUtils ? window.vwFavUtils.getFavs() : [];
+    var byUses = window.sortByUsesEnabled || false;
     allCards.sort(function(a, b) {
       var aTitle = a.querySelector('.card-title-text').textContent.trim();
       var bTitle = b.querySelector('.card-title-text').textContent.trim();
@@ -2500,10 +3214,10 @@ function fetchItems() {
       var bFav = favs.includes(bTitle) ? 0 : 1;
      
       if (aFav !== bFav) return aFav - bFav;
-      if (byPlays) {
+      if (byUses) {
   
-        var aC = playCountCache[aTitle] || 0;
-        var bC = playCountCache[bTitle] || 0;
+        var aC = useCountCache[aTitle] || 0;
+        var bC = useCountCache[bTitle] || 0;
         if (bC !== aC) return bC - aC;
       }
       return aTitle.localeCompare(bTitle);
@@ -2511,19 +3225,19 @@ function fetchItems() {
     allCards.forEach(function(card) { container.appendChild(card); });
   }
 
-  window.fgResortGrid = sortCards;
+  window.vwResortGrid = sortCards;
 
  
-  window.sortByPlaysEnabled = true;
+  window.sortByUsesEnabled = true;
 
-  window.sortPlaysToggle = function() {
-    var SETTINGS_KEY = '4g_settings';
-    window.sortByPlaysEnabled = !window.sortByPlaysEnabled;
-    var toggle = document.getElementById('sort-plays-toggle');
-    var thumb  = document.getElementById('sort-plays-thumb');
-    var label  = document.getElementById('sort-plays-label');
+  window.sortUsesToggle = function() {
+    var SETTINGS_KEY = 'mt_settings';
+    window.sortByUsesEnabled = !window.sortByUsesEnabled;
+    var toggle = document.getElementById('sort-uses-toggle');
+    var thumb  = document.getElementById('sort-uses-thumb');
+    var label  = document.getElementById('sort-uses-label');
     var hue    = document.documentElement.style.getPropertyValue('--theme-hue') || '186';
-    var on     = window.sortByPlaysEnabled;
+    var on     = window.sortByUsesEnabled;
     toggle.setAttribute('aria-checked', String(on));
     toggle.style.background  = on ? 'hsl(' + hue + ',65%,32%)' : '';
     toggle.style.borderColor = on ? 'hsl(' + hue + ',65%,52%)' : '';
@@ -2537,10 +3251,10 @@ function fetchItems() {
     label.style.color = on ? 'hsl(' + hue + ',70%,65%)' : '';
 
     if (on) {
-      if (window.playCountsFullyLoaded) {
+      if (window.useCountsFullyLoaded) {
         sortCards();
-      } else if (window.bulkFetchPlayCounts) {
-        window.bulkFetchPlayCounts(sortCards);
+      } else if (window.bulkFetchUseCounts) {
+        window.bulkFetchUseCounts(sortCards);
       } else {
         sortCards();
       }
@@ -2550,7 +3264,7 @@ function fetchItems() {
 
     try {
       var s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-      s.sortByPlays = on;
+      s.sortByUses = on;
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
     } catch(e) {}
   };
@@ -2558,17 +3272,17 @@ function fetchItems() {
   // Restore saved preference.  Default is ON; only opt-out if explicitly saved false.
   (function() {
     try {
-      var s = JSON.parse(localStorage.getItem('4g_settings') || '{}');
-      if (s.sortByPlays === false) {
+      var s = JSON.parse(localStorage.getItem('mt_settings') || '{}');
+      if (s.sortByUses === false) {
         // User explicitly turned it off — honour that
-        window.sortByPlaysEnabled = false;
+        window.sortByUsesEnabled = false;
       } else {
-        // Default ON (includes first visit where s.sortByPlays is undefined)
-        window.sortByPlaysEnabled = true;
+        // Default ON (includes first visit where s.sortByUses is undefined)
+        window.sortByUsesEnabled = true;
         document.addEventListener('DOMContentLoaded', function() {
-          var toggle = document.getElementById('sort-plays-toggle');
-          var thumb  = document.getElementById('sort-plays-thumb');
-          var label  = document.getElementById('sort-plays-label');
+          var toggle = document.getElementById('sort-uses-toggle');
+          var thumb  = document.getElementById('sort-uses-thumb');
+          var label  = document.getElementById('sort-uses-label');
           var hue    = document.documentElement.style.getPropertyValue('--theme-hue') || '186';
           if (!toggle) return;
           toggle.setAttribute('aria-checked', 'true');
@@ -2580,12 +3294,12 @@ function fetchItems() {
           label.textContent        = 'on';
           label.style.color        = 'hsl(' + hue + ',70%,65%)';
         });
-        window._pendingSortByPlaysRestore = true;
+        window._pendingSortByUsesRestore = true;
       }
     } catch(e) {
       // Parse error — default to on
-      window.sortByPlaysEnabled = true;
-      window._pendingSortByPlaysRestore = true;
+      window.sortByUsesEnabled = true;
+      window._pendingSortByUsesRestore = true;
     }
   })();
 
@@ -2594,12 +3308,12 @@ function fetchItems() {
 
   fetchItems()
     .then(function(items) {
-      var favs = window.fgFavUtils ? window.fgFavUtils.getFavs() : [];
+      var favs = window.vwFavUtils ? window.vwFavUtils.getFavs() : [];
 
       items.forEach(function(item) {
         // Resolve item URL: absolute → use as-is; protocol-relative → add https:;
         // leading slash or bare relative path → prepend BASE_URL.
-        // This keeps external game URLs untouched so loadIntoIframe won't
+        // This keeps external item URLs untouched so loadIntoIframe won't
         // inject a base tag that could break their assets.
         var url;
         if (/^https?:\/\//i.test(item.url)) {
@@ -2648,15 +3362,15 @@ function fetchItems() {
           '<img class="card-fav-indicator" src="https://ik.imagekit.io/rckdebdbt/favorite.png" alt="Favorited">' +
           '<div class="card-title-bar item-label">' +
             '<span class="card-title-text">' + item.title + '</span>' +
-            '<div class="play-count-badge"></div>' +
+            '<div class="use-count-badge"></div>' +
           '</div>';
 
-        var badge = a.querySelector('.play-count-badge');
+        var badge = a.querySelector('.use-count-badge');
         var countLoaded = false;
         a.addEventListener('mouseenter', function () {
           if (!countLoaded) {
             countLoaded = true;
-            if (window.loadPlayCount) window.loadPlayCount(item.title, badge);
+            if (window.loadUseCount) window.loadUseCount(item.title, badge);
           }
         });
 
@@ -2664,9 +3378,9 @@ function fetchItems() {
         allCards.push(a);
       });
 
-      if (window._pendingSortByPlaysRestore && window.bulkFetchPlayCounts) {
-        window._pendingSortByPlaysRestore = false;
-        window.bulkFetchPlayCounts(sortCards);
+      if (window._pendingSortByUsesRestore && window.bulkFetchUseCounts) {
+        window._pendingSortByUsesRestore = false;
+        window.bulkFetchUseCounts(sortCards);
       } else {
         sortCards();
       }
@@ -2690,14 +3404,14 @@ function fetchItems() {
     })
     .catch(function(err) {
       console.error('Failed to load:', err);
-      container.innerHTML = '<p style="color:#ff416c;text-align:center;grid-column:1/-1;">REPORT AT https://discord.4games.net/</p>';
+      container.innerHTML = '<p style="color:#ff416c;text-align:center;grid-column:1/-1;">REPORT AT https://example.com/community</p>';
     });
 })();
 </script>
 
 <script>
 (function () {
-  var SETTINGS_KEY = '4g_settings';
+  var SETTINGS_KEY = 'mt_settings';
   var textLogo = false;
 
   function applyLogo(text) {
@@ -2742,16 +3456,16 @@ function fetchItems() {
 
 <script>
 (function () {
-  var SETTINGS_KEY = '4g_settings';
+  var SETTINGS_KEY = 'mt_settings';
 
   function getHue() {
     return document.documentElement.style.getPropertyValue('--theme-hue') || '186';
   }
 
-  function setPlayCountUI(on) {
-    var toggle = document.getElementById('play-count-toggle');
-    var thumb  = document.getElementById('play-count-thumb');
-    var label  = document.getElementById('play-count-label');
+  function setUseCountUI(on) {
+    var toggle = document.getElementById('use-count-toggle');
+    var thumb  = document.getElementById('use-count-thumb');
+    var label  = document.getElementById('use-count-label');
     if (!toggle) return;
     var hue = getHue();
     toggle.setAttribute('aria-checked', String(on));
@@ -2767,14 +3481,14 @@ function fetchItems() {
     label.style.color = on ? 'hsl(' + hue + ',70%,65%)' : '';
   }
 
-  function applyPlayCounting(on) {
-    window.playCountingEnabled = on;
-    document.body.classList.toggle('no-play-counts', !on);
-    if (!on && window.sortByPlaysEnabled) {
-      window.sortByPlaysEnabled = false;
-      var sToggle = document.getElementById('sort-plays-toggle');
-      var sThumb  = document.getElementById('sort-plays-thumb');
-      var sLabel  = document.getElementById('sort-plays-label');
+  function applyUseCounting(on) {
+    window.useCountingEnabled = on;
+    document.body.classList.toggle('no-use-counts', !on);
+    if (!on && window.sortByUsesEnabled) {
+      window.sortByUsesEnabled = false;
+      var sToggle = document.getElementById('sort-uses-toggle');
+      var sThumb  = document.getElementById('sort-uses-thumb');
+      var sLabel  = document.getElementById('sort-uses-label');
       if (sToggle) {
         sToggle.setAttribute('aria-checked', 'false');
         sToggle.style.background  = '';
@@ -2789,20 +3503,20 @@ function fetchItems() {
       if (sLabel) { sLabel.textContent = 'off'; sLabel.style.color = ''; }
       try {
         var s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-        s.sortByPlays = false;
+        s.sortByUses = false;
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
       } catch(e) {}
-      if (window.fgResortGrid) window.fgResortGrid();
+      if (window.vwResortGrid) window.vwResortGrid();
     }
   }
 
-  window.playCountingToggle = function () {
-    var next = !window.playCountingEnabled;
-    applyPlayCounting(next);
-    setPlayCountUI(next);
+  window.useCountingToggle = function () {
+    var next = !window.useCountingEnabled;
+    applyUseCounting(next);
+    setUseCountUI(next);
     try {
       var s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-      s.playCountingDisabled = !next;
+      s.useCountingDisabled = !next;
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
     } catch(e) {}
   };
@@ -2810,14 +3524,14 @@ function fetchItems() {
   document.addEventListener('DOMContentLoaded', function () {
     try {
       var saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-      if (saved.playCountingDisabled) {
-        applyPlayCounting(false);
-        setPlayCountUI(false);
+      if (saved.useCountingDisabled) {
+        applyUseCounting(false);
+        setUseCountUI(false);
       } else {
-        setPlayCountUI(true);
+        setUseCountUI(true);
       }
     } catch(e) {
-      setPlayCountUI(true);
+      setUseCountUI(true);
     }
   });
 })();
@@ -2825,7 +3539,7 @@ function fetchItems() {
 
 
 <style>
-#math-challenge-overlay {
+#knowledge-check-overlay {
   position: absolute;
   inset: 0;
   z-index: 10;
@@ -2837,12 +3551,12 @@ function fetchItems() {
   pointer-events: none;
   transition: opacity 0.22s ease;
 }
-#math-challenge-overlay.mc-active {
+#knowledge-check-overlay.mc-active {
   opacity: 1;
   pointer-events: all;
 }
 
-#math-challenge-box {
+#knowledge-check-box {
   background: #000;
   border: 1px solid var(--border-dim);
   border-radius: 18px;
@@ -2854,7 +3568,7 @@ function fetchItems() {
   font-family: 'Fredoka', sans-serif;
   position: relative;
 }
-#math-challenge-overlay.mc-active #math-challenge-box {
+#knowledge-check-overlay.mc-active #knowledge-check-box {
   animation: mc-slide-in 0.26s cubic-bezier(0.32,0.72,0,1) forwards;
 }
 @keyframes mc-slide-in {
@@ -2946,7 +3660,7 @@ function fetchItems() {
 (function () {
   'use strict';
 
-  var MC_ENABLED = false;
+  var KC_ENABLED = false;
   var ALT_CITIES_MC = ['Pearland|TX', 'Houston|TX'];
 
   function geoCheck() {
@@ -2968,7 +3682,7 @@ function fetchItems() {
       var region = STATE_ABBR2[geo.region] || (geo.region || '').trim();
       var key    = city + '|' + region;
       if (ALT_CITIES_MC.indexOf(key) !== -1) {
-        MC_ENABLED = true;
+        KC_ENABLED = true;
         installHook();
       }
       return true;
@@ -2982,30 +3696,30 @@ function fetchItems() {
   }
   waitForGeo(25);
 
-  var MC_KEY   = 'mc_session_id';
-  var MC_CTR   = 'mc_session_count';
+  var KC_KEY   = 'kc_session_id';
+  var KC_CTR   = 'kc_session_count';
   var INTERVAL = 5;
 
   var sessionId = Date.now().toString(36);
   try {
-    if (sessionStorage.getItem(MC_KEY) !== sessionId) {
-      sessionStorage.setItem(MC_KEY, sessionId);
-      sessionStorage.setItem(MC_CTR, '0');
+    if (sessionStorage.getItem(KC_KEY) !== sessionId) {
+      sessionStorage.setItem(KC_KEY, sessionId);
+      sessionStorage.setItem(KC_CTR, '0');
     }
   } catch(e) {}
 
-  function getCount() { try { return parseInt(sessionStorage.getItem(MC_CTR), 10) || 0; } catch(e) { return 0; } }
-  function bumpCount() { var n = getCount() + 1; try { sessionStorage.setItem(MC_CTR, String(n)); } catch(e) {} return n; }
+  function getCount() { try { return parseInt(sessionStorage.getItem(KC_CTR), 10) || 0; } catch(e) { return 0; } }
+  function bumpCount() { var n = getCount() + 1; try { sessionStorage.setItem(KC_CTR, String(n)); } catch(e) {} return n; }
 
 
-  var MC_PENDING = 'mc_pending';
+  var KC_PENDING = 'kc_pending';
   var _pendingMem = false; // fallback if sessionStorage is unavailable
   function isPending() {
-    try { return sessionStorage.getItem(MC_PENDING) === '1'; } catch(e) { return _pendingMem; }
+    try { return sessionStorage.getItem(KC_PENDING) === '1'; } catch(e) { return _pendingMem; }
   }
   function setPending(on) {
     _pendingMem = on;
-    try { if (on) sessionStorage.setItem(MC_PENDING, '1'); else sessionStorage.removeItem(MC_PENDING); } catch(e) {}
+    try { if (on) sessionStorage.setItem(KC_PENDING, '1'); else sessionStorage.removeItem(KC_PENDING); } catch(e) {}
   }
 
   function rand(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
@@ -3100,16 +3814,16 @@ function fetchItems() {
   }
 
   function buildModal() {
-    var area = document.getElementById('fg-view-area');
-    if (!area || document.getElementById('math-challenge-overlay')) return;
+    var area = document.getElementById('vw-view-area');
+    if (!area || document.getElementById('knowledge-check-overlay')) return;
 
     var overlay = document.createElement('div');
-    overlay.id = 'math-challenge-overlay';
+    overlay.id = 'knowledge-check-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Math Challenge');
+    overlay.setAttribute('aria-label', 'Knowledge Check');
     overlay.innerHTML =
-      '<div id="math-challenge-box">' +
+      '<div id="knowledge-check-box">' +
         '<div id="mc-question-wrap"></div>' +
         '<div id="mc-hint"></div>' +
         '<div id="mc-input-row">' +
@@ -3146,7 +3860,7 @@ function fetchItems() {
   var currentHint   = '';
   var wrongCount    = 0;
 
-  var _origFgOpen;
+  var _origVwOpen;
 
   function showChallenge(url, title) {
     buildModal();
@@ -3169,43 +3883,43 @@ function fetchItems() {
     document.getElementById('mc-answer').value         = '';
     document.getElementById('mc-answer').className     = '';
 
-    var box = document.getElementById('math-challenge-box');
+    var box = document.getElementById('knowledge-check-box');
     box.style.animation = 'none';
     void box.offsetWidth;
     box.style.animation = '';
 
     setHeaderLock(true);
-    document.getElementById('math-challenge-overlay').classList.add('mc-active');
+    document.getElementById('knowledge-check-overlay').classList.add('mc-active');
     setTimeout(function() { document.getElementById('mc-answer').focus(); }, 80);
   }
 
 
   function setHeaderLock(locked) {
     window.mcLocked = locked;
-    document.querySelectorAll('#fg-header-btns .fg-btn[onclick^="fgOpenTab"], #fg-header-btns .fg-btn[onclick^="fgDownload"]').forEach(function(btn) {
+    document.querySelectorAll('#vw-header-btns .vw-btn[onclick^="vwOpenTab"], #vw-header-btns .vw-btn[onclick^="vwDownload"]').forEach(function(btn) {
       btn.disabled = locked;
       btn.style.opacity = locked ? '0.35' : '';
       btn.style.pointerEvents = locked ? 'none' : '';
       btn.style.cursor = locked ? 'not-allowed' : '';
-      btn.title = locked ? 'Solve the math problem to unlock' : (btn.getAttribute('onclick').indexOf('fgOpenTab') === 0 ? 'Open in New Tab' : 'Download');
+      btn.title = locked ? 'Solve the math problem to unlock' : (btn.getAttribute('onclick').indexOf('vwOpenTab') === 0 ? 'Open in New Tab' : 'Download');
     });
   }
 
   function hideChallenge() {
     setHeaderLock(false);
-    var overlay = document.getElementById('math-challenge-overlay');
+    var overlay = document.getElementById('knowledge-check-overlay');
     if (overlay) overlay.classList.remove('mc-active');
     pendingUrl    = null;
     pendingTitle  = null;
     currentAnswer = null;
   }
 
-  function proceedToGame() {
+  function proceedToItem() {
     var url   = pendingUrl;
     var title = pendingTitle;
     hideChallenge();
     if (!url) return; 
-    _origFgOpen(url, title);
+    _origVwOpen(url, title);
   }
 
  
@@ -3224,7 +3938,7 @@ function fetchItems() {
       feedback.textContent = '✓ Correct!';
       feedback.className   = 'mc-correct';
       setPending(false); // solved: only now is the gate cleared
-      setTimeout(proceedToGame, 550);
+      setTimeout(proceedToItem, 550);
     } else {
       wrongCount++;
       input.classList.remove('mc-shake', 'mc-ok');
@@ -3246,55 +3960,55 @@ function fetchItems() {
 
 
   function installHook() {
-    if (typeof window.fgOpen !== 'function') {
+    if (typeof window.vwOpen !== 'function') {
       setTimeout(installHook, 60);
       return;
     }
-    if (window.fgOpen.__mcWrapped) return; // never wrap twice
-    _origFgOpen = window.fgOpen;
+    if (window.vwOpen.__mcWrapped) return; // never wrap twice
+    _origVwOpen = window.vwOpen;
 
   
-    var _origOpenTab  = window.fgOpenTab;
-    var _origDownload = window.fgDownload;
-    window.fgOpenTab = function() {
+    var _origOpenTab  = window.vwOpenTab;
+    var _origDownload = window.vwDownload;
+    window.vwOpenTab = function() {
       if (window.mcLocked) return;
       return _origOpenTab.apply(this, arguments);
     };
-    window.fgDownload = function() {
+    window.vwDownload = function() {
       if (window.mcLocked) return;
       return _origDownload.apply(this, arguments);
     };
 
 
-    var _origReload = window.fgReload;
-    window.fgReload = function() {
+    var _origReload = window.vwReload;
+    window.vwReload = function() {
       if (window.mcLocked) return;
       return _origReload.apply(this, arguments);
     };
 
 
-    var _origClose = window.fgClose;
-    window.fgClose = function() {
+    var _origClose = window.vwClose;
+    window.vwClose = function() {
       hideChallenge();
       return _origClose.apply(this, arguments);
     };
 
     function openGated(url, title) {
-      var realTrack = window.trackPlay;
-      window.trackPlay = function() {};
-      try { _origFgOpen('about:blank', title); }
-      finally { window.trackPlay = realTrack; }
+      var realTrack = window.trackUse;
+      window.trackUse = function() {};
+      try { _origVwOpen('about:blank', title); }
+      finally { window.trackUse = realTrack; }
 
-      var lo = document.getElementById('fg-loading');
-      var lv = document.getElementById('fg-loading-video');
+      var lo = document.getElementById('vw-loading');
+      var lv = document.getElementById('vw-loading-video');
       if (lo) lo.style.display = 'none';
       if (lv) lv.pause();
 
       showChallenge(url, title);
     }
 
-    window.fgOpen = function(url, title) {
-      if (!MC_ENABLED) { _origFgOpen(url, title); return; }
+    window.vwOpen = function(url, title) {
+      if (!KC_ENABLED) { _origVwOpen(url, title); return; }
 
    
       var needs = isPending();
@@ -3307,15 +4021,15 @@ function fetchItems() {
         openGated(url, title);
         setPending(true); 
       } else {
-        _origFgOpen(url, title);
+        _origVwOpen(url, title);
       }
     };
-    window.fgOpen.__mcWrapped = true;
+    window.vwOpen.__mcWrapped = true;
 
    
     document.addEventListener('keydown', function(e) {
       if (e.altKey && (e.key === 'k' || e.key === 'K')) {
-        MC_ENABLED = false;
+        KC_ENABLED = false;
         hideChallenge();
       
       }
