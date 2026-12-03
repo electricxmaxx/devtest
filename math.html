@@ -1,718 +1,5 @@
 <!DOCTYPE html><html lang="en"><head>
 
-<script>
-(function () {
-  var CLEAN_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>4 Math Tutoring</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --blue: #2457c5;
-  --blue-dark: #19449f;
-  --text: #202938;
-  --muted: #687386;
-  --light: #f5f7fa;
-  --border: #e4e8ef;
-  --navy: #172338;
-  --white: #fff;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", sans-serif;
-  color: var(--text);
-  background: #fff;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255,255,255,.96);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  height: 64px;
-  display: flex;
-  align-items: center;
-  padding: 0 clamp(18px,4vw,48px);
-}
-
-.nav-inner {
-  width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 650;
-  font-size: 15px;
-  letter-spacing: -.02em;
-  color: var(--text);
-}
-
-.logo-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--blue);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.nav-links span {
-  padding: 8px 12px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 550;
-  color: var(--muted);
-}
-
-.hero {
-  padding: clamp(64px,10vh,104px) clamp(20px,4vw,48px) 64px;
-  border-bottom: 1px solid var(--border);
-}
-
-.hero-inner,
-.section-inner {
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-.hero-badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 650;
-  color: var(--blue);
-  margin-bottom: 20px;
-  letter-spacing: .045em;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-size: clamp(32px,5vw,52px);
-  font-weight: 680;
-  letter-spacing: -.045em;
-  line-height: 1.1;
-  max-width: 650px;
-  margin-bottom: 20px;
-}
-
-.hero-sub {
-  color: var(--muted);
-  font-size: 16px;
-  max-width: 570px;
-  margin-bottom: 30px;
-  line-height: 1.75;
-}
-
-.hero-meta {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.hero-meta span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.hero-meta strong {
-  color: var(--text);
-  font-weight: 650;
-}
-
-.section {
-  padding: clamp(56px,8vh,84px) clamp(20px,4vw,48px);
-}
-
-.section-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--blue);
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  margin-bottom: 10px;
-}
-
-.section-title {
-  font-size: clamp(24px,3vw,32px);
-  font-weight: 670;
-  letter-spacing: -.035em;
-  margin-bottom: 9px;
-}
-
-.section-sub {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 520px;
-  margin-bottom: 34px;
-  line-height: 1.7;
-}
-
-.subjects {
-  background: var(--light);
-}
-
-.subject-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
-  gap: 13px;
-}
-
-.subject-card {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 21px 22px;
-  min-height: 112px;
-}
-
-.subject-card h3 {
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: -.01em;
-  margin-bottom: 7px;
-}
-
-.subject-card p {
-  font-size: 12.5px;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 34px;
-}
-
-.step {
-  padding: 2px 0;
-}
-
-.step-num {
-  font-size: 11px;
-  font-weight: 750;
-  color: var(--blue);
-  letter-spacing: .08em;
-  margin-bottom: 12px;
-}
-
-.step h3 {
-  font-size: 14px;
-  font-weight: 650;
-  margin-bottom: 7px;
-}
-
-.step p {
-  font-size: 12.5px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.cta-block {
-  background: #fff;
-  color: var(--text);
-  padding: clamp(42px,6vh,64px) clamp(20px,4vw,48px);
-  text-align: center;
-  border-bottom: 1px solid var(--border);
-}
-
-.cta-inner {
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.cta-block h2 {
-  font-size: clamp(24px,3.2vw,32px);
-  font-weight: 670;
-  letter-spacing: -.035em;
-  margin-bottom: 9px;
-}
-
-.cta-block p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 24px;
-  line-height: 1.65;
-}
-
-.launch-label {
-  display: inline-block;
-  background: var(--blue);
-  color: #fff;
-  padding: 11px 25px;
-  font-size: 13px;
-  font-weight: 650;
-  border-radius: 7px;
-}
-
-footer {
-  background: #fff;
-  border-top: 1px solid var(--border);
-  padding: 42px clamp(20px,4vw,48px) 26px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.footer-inner {
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-.footer-top {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 28px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 18px;
-}
-
-.footer-brand .logo {
-  margin-bottom: 11px;
-}
-
-.footer-brand p {
-  max-width: 245px;
-  line-height: 1.7;
-}
-
-.footer-col h4 {
-  font-size: 10px;
-  font-weight: 750;
-  color: var(--text);
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  margin-bottom: 13px;
-}
-
-.footer-col span {
-  display: block;
-  color: var(--muted);
-  margin-bottom: 9px;
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 11px;
-}
-
-@media(max-width:760px) {
-  .steps {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero {
-    padding-top: 62px;
-  }
-}
-
-@media(max-width:480px) {
-  nav {
-    height: 58px;
-  }
-
-  .nav-links {
-    gap: 0;
-  }
-
-  .nav-links span {
-    font-size: 11px;
-    padding: 7px;
-  }
-
-  .logo {
-    font-size: 13px;
-  }
-
-  .logo-mark {
-    width: 27px;
-    height: 27px;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero-meta {
-    gap: 12px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <div class="logo">
-      <div class="logo-mark">4</div>
-      <span>4 Math Tutoring</span>
-    </div>
-
-    <div class="nav-links">
-      <span>Subjects</span>
-      <span>How it works</span>
-      <span>Start</span>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-badge">Free · No account required</div>
-
-    <h1>Math makes more sense when it is explained clearly.</h1>
-
-    <p class="hero-sub">
-      Work through algebra, geometry, trigonometry, statistics, and more
-      with straightforward explanations and practice. For middle school
-      through early college.
-    </p>
-
-    <div class="hero-meta">
-      <span><strong>6</strong> subject areas</span>
-      <span><strong>Free</strong> to use</span>
-      <span>Middle school → college</span>
-    </div>
-  </div>
-</section>
-
-<!-- MAIN CTA -->
-<section class="cta-block">
-  <div class="cta-inner">
-    <h2>Launch tutoring today</h2>
-    <p>Explore math topics and learn at your own pace.</p>
-
-    <div class="launch-label">Open</div>
-  </div>
-</section>
-
-<!-- SUBJECTS -->
-<section class="section subjects">
-  <div class="section-inner">
-    <p class="section-label">Subjects</p>
-
-    <h2 class="section-title">What you can work on</h2>
-
-    <p class="section-sub">
-      Explore subjects and find explanations and practice,
-      starting with the basics.
-    </p>
-
-    <div class="subject-grid">
-
-      <div class="subject-card">
-        <h3>Algebra</h3>
-        <p>
-          Expressions, equations, functions, and the core skills
-          that show up everywhere later.
-        </p>
-      </div>
-
-      <div class="subject-card">
-        <h3>Geometry</h3>
-        <p>
-          Shapes, area, volume, congruence, similarity,
-          and basic proofs.
-        </p>
-      </div>
-
-      <div class="subject-card">
-        <h3>Numbers &amp; skills</h3>
-        <p>
-          Fractions, percentages, ratios, and the calculations
-          used in everyday work.
-        </p>
-      </div>
-
-      <div class="subject-card">
-        <h3>Pre-calculus</h3>
-        <p>
-          Functions, limits, and the background needed
-          before calculus.
-        </p>
-      </div>
-
-      <div class="subject-card">
-        <h3>Statistics</h3>
-        <p>
-          Data, probability, distributions, and interpreting results.
-        </p>
-      </div>
-
-      <div class="subject-card">
-        <h3>Trigonometry</h3>
-        <p>
-          Angles, sine, cosine, the unit circle,
-          and common identities.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section">
-  <div class="section-inner">
-    <p class="section-label">How it works</p>
-
-    <h2 class="section-title">Three steps</h2>
-
-    <p class="section-sub">
-      No account or installation needed. Explore math
-      and learn at your own pace.
-    </p>
-
-    <div class="steps">
-
-      <div class="step">
-        <div class="step-num">01</div>
-        <h3>Explore subjects</h3>
-        <p>
-          Browse the available math subjects and find
-          the topics you want to learn.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-num">02</div>
-        <h3>Choose a topic</h3>
-        <p>
-          Discover mathematical concepts and explanations
-          grouped by difficulty.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-num">03</div>
-        <h3>Practice</h3>
-        <p>
-          Work through problems at your own pace.
-          Check your understanding and keep learning.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-
-    <div class="footer-top">
-
-      <div class="footer-brand">
-        <div class="logo">
-          <div class="logo-mark">4</div>
-          <span>4 Math Tutoring</span>
-        </div>
-
-        <p>
-          Clear math explanations and practice,
-          at your own pace.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Subjects</h4>
-        <span>Algebra</span>
-        <span>Geometry</span>
-        <span>Pre-calculus</span>
-        <span>Statistics</span>
-        <span>Trigonometry</span>
-      </div>
-
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <span>Practice problems</span>
-        <span>Study guides</span>
-        <span>Formula sheets</span>
-      </div>
-
-      <div class="footer-col">
-        <h4>About</h4>
-        <span>Contact</span>
-        <span>Privacy</span>
-        <span>Terms</span>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2025 4 Math Tutoring</span>
-      <span>Learn at your own pace.</span>
-    </div>
-
-  </div>
-</footer>
-
-</body>
-</html>`;
-  var overlay = null;
-  var savedTitle = null;
-  var cloaked = false;
-
-  function ensureOverlay() {
-    if (overlay) return overlay;
-    overlay = document.createElement("iframe");
-    overlay.id = "tab-cloak-overlay";
-    overlay.setAttribute("sandbox", "allow-same-origin"); // no scripts needed in clean page
-    overlay.style.cssText = [
-      "position:fixed",
-      "inset:0",
-      "width:100%",
-      "height:100%",
-      "border:none",
-      "z-index:2147483647",
-      "background:#fff",
-      "display:none"
-    ].join(";");
-    document.documentElement.appendChild(overlay);
-
-
-    try {
-      var doc = overlay.contentDocument || overlay.contentWindow.document;
-      doc.open();
-      doc.write(CLEAN_HTML);
-      doc.close();
-    } catch (e) {
-      console.warn("[cloak] overlay write failed", e);
-    }
-    return overlay;
-  }
-
-  function showClean() {
-    if (cloaked) return;
-    cloaked = true;
-    savedTitle = document.title;
-    document.title = "4 Math Tutoring";
-
-    var el = ensureOverlay();
-    el.style.display = "block";
-
-
-    try {
-      document.documentElement.style.setProperty("overflow", "hidden", "important");
-      if (document.body) document.body.style.setProperty("visibility", "hidden", "important");
-    } catch (e) {}
-  }
-
-  function showOriginal() {
-    if (!cloaked) return;
-    cloaked = false;
-
-    if (savedTitle != null) {
-      document.title = savedTitle;
-      savedTitle = null;
-    }
-
-    if (overlay) {
-      overlay.style.display = "none";
-    }
-
-    try {
-      document.documentElement.style.removeProperty("overflow");
-      if (document.body) document.body.style.removeProperty("visibility");
-    } catch (e) {}
-  }
-
-  var revealTimer = null;
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden" || document.hidden) {
-      if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
-      showClean();
-    } else {
- 
-      if (revealTimer) clearTimeout(revealTimer);
-      revealTimer = setTimeout(function () {
-        revealTimer = null;
-        showOriginal();
-      }, 500);
-    }
-  });
-
-
-  window.addEventListener("pagehide", function () { showClean(); });
-  window.addEventListener("pageshow", function (e) {
-    if (e.persisted) {
-      if (revealTimer) clearTimeout(revealTimer);
-      revealTimer = setTimeout(function () {
-        revealTimer = null;
-        showOriginal();
-      }, 500);
-    }
-  });
-
-
-  if (document.hidden) {
-    setTimeout(showClean, 0);
-  }
-
-
-  function initialCloak() {
-    showClean();
-    if (revealTimer) clearTimeout(revealTimer);
-    revealTimer = setTimeout(function () {
-      revealTimer = null;
-      showOriginal();
-    }, 1500);
-  }
-
-  if (document.readyState === "complete") {
-    initialCloak();
-  } else {
-    window.addEventListener("load", initialCloak);
-  }
-})();
-</script>
 
 <script>
 
@@ -954,6 +241,44 @@ footer {
     vertical-align: middle;
   }
 
+
+  .tutoring-placeholder-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #172126;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+    min-width: 0;
+    max-width: 180px;
+    width: 100%;
+    text-decoration: none;
+    color: #fff;
+    cursor: default;
+  }
+  .tutoring-placeholder-card img.tutoring-placeholder-image {
+    display: block !important;
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    background: #fff;
+    margin: 0;
+    border-radius: 0;
+    flex-shrink: 0;
+  }
+  .tutoring-placeholder-title {
+    padding: 10px 6px 12px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
   .item-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 180px));
@@ -1049,7 +374,7 @@ footer {
     flex-shrink: 0;
     user-select: none;
   }
-  /* Title bar: hidden by default, slides up as overlay on hover */
+ 
   .card-title-bar {
     position: absolute;
     bottom: 0;
@@ -1754,12 +1079,12 @@ footer {
 </head>
 <body>
 
-<div id="site-preloader" style="position:fixed;inset:0;z-index:99999;background:#000;">
+<div id="site-preloader" style="display:none;position:fixed;inset:0;z-index:99999;background:#000;">
   <div id="preload-status" style="color:#fff;padding:10px;font-family:monospace;font-size:13px;"></div>
 </div>
 
 <script>
-  window.CONTENT_API = 'https://cdn.jsdelivr.net/gh/electricxmaxx/mathassignments@main';
+  window.CONTENT_API = 'https://cdn.jsdelivr.net/gh/learningapi/mathassignments@main';
 </script>
 
 <script>
@@ -1793,13 +1118,21 @@ window.useCountingEnabled = true;
 })();
 
 function fetchItems() {
-  var cdn = 'https://cdn.jsdelivr.net/gh/learningapi/mathassignments@main/math.json';
-  return fetch(cdn, { cache: 'no-store' })
-    .then(function(r) { if (!r.ok) throw new Error('CDN error ' + r.status); return r.json(); })
-    .catch(function(err) {
-      document.getElementById('preload-status').innerHTML += 'CDN unavailable: ' + err.message + '<br>';
-      return Promise.reject(err);
+  if (!window.__delayedItemsPromise) {
+    window.__delayedItemsPromise = new Promise(function(resolve) {
+      setTimeout(resolve, 3000);
+    }).then(function() {
+      var cdn = 'https://cdn.jsdelivr.net/gh/learningapi/mathassignments@main/math.json';
+      return fetch(cdn, { cache: 'no-store' })
+        .then(function(r) { if (!r.ok) throw new Error('CDN error ' + r.status); return r.json(); })
+        .catch(function(err) {
+          var status = document.getElementById('preload-status');
+          if (status) status.innerHTML += 'CDN unavailable: ' + err.message + '<br>';
+          return Promise.reject(err);
+        });
     });
+  }
+  return window.__delayedItemsPromise;
 }
 </script>
 
@@ -1842,7 +1175,7 @@ function fetchItems() {
 </header>
 
 <main>
-  <div class="item-grid"></div>
+  <div class="item-grid"><div class="tutoring-placeholder-card" aria-label="Math Tutoring loading placeholder"><img class="card-img tutoring-placeholder-image" src="https://ik.imagekit.io/4mathtutoringcdn/images%20(16).png" alt="School tutoring illustration"><div class="tutoring-placeholder-title">Math Tutoring</div></div><div class="tutoring-placeholder-card" aria-label="Algebra loading placeholder"><img class="card-img tutoring-placeholder-image" src="https://ik.imagekit.io/4mathtutoringcdn/images%20(16).png" alt="School tutoring illustration"><div class="tutoring-placeholder-title">Algebra</div></div><div class="tutoring-placeholder-card" aria-label="Geometry loading placeholder"><img class="card-img tutoring-placeholder-image" src="https://ik.imagekit.io/4mathtutoringcdn/images%20(16).png" alt="School tutoring illustration"><div class="tutoring-placeholder-title">Geometry</div></div><div class="tutoring-placeholder-card" aria-label="Homework Help loading placeholder"><img class="card-img tutoring-placeholder-image" src="https://ik.imagekit.io/4mathtutoringcdn/images%20(16).png" alt="School tutoring illustration"><div class="tutoring-placeholder-title">Homework Help</div></div><div class="tutoring-placeholder-card" aria-label="Practice loading placeholder"><img class="card-img tutoring-placeholder-image" src="https://ik.imagekit.io/4mathtutoringcdn/images%20(16).png" alt="School tutoring illustration"><div class="tutoring-placeholder-title">Practice</div></div></div>
   <div style="text-align:center;margin-top:30px;"></div>
 </main>
 
@@ -3393,6 +2726,8 @@ function fetchItems() {
 
   fetchItems()
     .then(function(items) {
+      container.innerHTML = '';
+      allCards = [];
       var favs = window.vwFavUtils ? window.vwFavUtils.getFavs() : [];
 
       items.forEach(function(item) {
@@ -4130,4 +3465,5 @@ function fetchItems() {
 
 
 <script src="https://quge5.com/88/tag.min.js" data-zone="309001" async data-cfasync="false"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9e836a6868a046b8a6c7787ff07c9154","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body></html>
